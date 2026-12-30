@@ -1,0 +1,53 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'RuknIISalah/**'
+      - 'RuknLiveActivity/**'
+      - 'RuknIISalah.xcodeproj/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'RuknIISalah/**'
+      - 'RuknLiveActivity/**'
+      - 'RuknIISalah.xcodeproj/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator-build:
+    name: Unsigned iOS Simulator build
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show installed Xcode
+        run: xcodebuild -version
+
+      - name: Compile app and Live Activity extension
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project RuknIISalah.xcodeproj \
+            -scheme RuknIISalah \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/rukn-derived-data" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
