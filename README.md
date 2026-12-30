@@ -42,7 +42,7 @@
 
 | Main palette | |
 | :--- | :--- |
-| Navy | `#10284A` |
+| Navy | `#102849` |
 | Warm cream | `#F7F3EB` |
 | Beige | `#EAD8BB` |
 
