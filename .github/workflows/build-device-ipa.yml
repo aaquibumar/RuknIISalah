@@ -1,0 +1,58 @@
+name: Build unsigned device IPA
+
+on:
+  push:
+    branches: ['build/ipa-v0.7.3']
+    paths: ['.github/workflows/build-device-ipa.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: iPhoneOS Release IPA (unsigned)
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Check out v0.7.3 source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build device app and Live Activity extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -project RuknIISalah.xcodeproj \
+            -scheme RuknIISalah -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/rukn-device" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package and check unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/rukn-device/Build/Products/Release-iphoneos/RuknIISalah.app"
+          test -d "$app"
+          test -f "$app/RuknIISalah"
+          test -d "$app/PlugIns/RuknLiveActivity.appex"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist"
+          /usr/bin/file "$app/RuknIISalah"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
+          /usr/bin/ditto "$app" "$RUNNER_TEMP/ipa/Payload/RuknIISalah.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/ditto -c -k --keepParent Payload "$GITHUB_WORKSPACE/artifacts/RuknIISalah-v0.7.3-unsigned.ipa"
+          cd "$GITHUB_WORKSPACE/artifacts"
+          /usr/bin/unzip -t RuknIISalah-v0.7.3-unsigned.ipa
+          /usr/bin/shasum -a 256 RuknIISalah-v0.7.3-unsigned.ipa > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: RuknIISalah-v0.7.3-unsigned-IPA
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
