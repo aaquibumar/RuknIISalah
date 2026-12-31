@@ -1,0 +1,82 @@
+name: Publish v0.7.3 unsigned IPA preview
+
+on:
+  push:
+    branches: ['build/ipa-v0.7.3']
+    paths: ['.github/workflows/publish-ipa-preview.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: aaquibumar/RuknIISalah
+    steps:
+      - name: Retrieve previously verified iPhoneOS build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rukn-preview"
+          gh run download 52742234796 --repo "$GH_REPO" --name RuknIISalah-v0.7.3-unsigned-IPA --dir "$RUNNER_TEMP/rukn-preview"
+          cd "$RUNNER_TEMP/rukn-preview"
+          ipa=RuknIISalah-v0.7.3-unsigned.ipa
+          test -f "$ipa"
+          test -f SHA256SUMS.txt
+          printf '%s  %s\n' 34e0276f609a6f1e36fd7954a6b383065cd2993f74ed6b5cdf000613fe4fca47 "$ipa" | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          unzip -tq "$ipa"
+          python3 - <<'PY'
+          import plistlib, zipfile
+          with zipfile.ZipFile("RuknIISalah-v0.7.3-unsigned.ipa") as z:
+              paths = z.namelist()
+              root = "Payload/RuknIISalah.app/"
+              extension = root + "PlugIns/RuknLiveActivity.appex/"
+              assert root + "RuknIISalah" in paths
+              assert extension + "RuknLiveActivity" in paths
+              for path, bundle_id in [(root, "com.aaquibumar.rukniisalah"), (extension, "com.aaquibumar.rukniisalah.liveactivity")]:
+                  info = plistlib.loads(z.read(path + "Info.plist"))
+                  assert info["CFBundleIdentifier"] == bundle_id
+              assert not any(p.endswith(("embedded.mobileprovision", ".p12", ".pem", ".key", ".cer")) for p in paths)
+              assert not any(p.lower().endswith((".mp3", ".m4a", ".wav", ".ogg", ".aac", ".caf", ".flac", ".webm", ".mp4")) for p in paths)
+              print("Verified IPA payload, extension, bundle IDs and absence of bundled recordings or provisioning profiles.")
+          PY
+      - name: Publish downloadable GitHub pre-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/rukn-preview"
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          ## Rukn II: Salah — v0.7.3 developer preview
+
+          A free, native SwiftUI prayer companion, developed by Aaquib Umar for the Sadaqah-e-Jariyah of Walidain.
+
+          **Download the IPA under Assets.** This is an unsigned ARM64 iPhoneOS Release build for iOS 17+ with the Live Activity extension. It is not an App Store release or a directly installable, Apple-signed package.
+
+          ### Installation
+          - Use a compatible sideloading tool with your own Apple signing identity, or build the tagged source in Xcode.
+          - Sign both the app and its embedded extension. Live Activities and notifications may depend on signing and device permissions.
+          - Do not uninstall an existing installation without backing up its local prayer tracker data.
+          - Verify the downloaded IPA with the accompanying SHA256SUMS.txt.
+
+          ### Included in this development checkpoint
+          - Prayer times, Hijri timetable, Ishraq and Chasht reminders
+          - Qibla compass and Salah/Qaza tracker
+          - Adhan, Jamaat and Iqamah reminder settings
+          - Light/dark themes and Dynamic Island / Lock Screen Live Activity
+
+          No Adhan recordings are bundled. Online source availability and recording permissions remain subject to their owners' terms; see [Adhan credits](https://github.com/aaquibumar/RuknIISalah/blob/main/docs/ADHAN_CREDITS.md). This is a development preview; independent device testing and rights review are still needed before an App Store submission.
+
+          Source tag: v0.7.3. The internal Xcode marketing version remains 0.1.0.
+          NOTES
+          if gh release view v0.7.3 --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "Existing release detected; adding assets without overwriting any files."
+            gh release upload v0.7.3 RuknIISalah-v0.7.3-unsigned.ipa SHA256SUMS.txt --repo "$GH_REPO"
+          else
+            gh release create v0.7.3 RuknIISalah-v0.7.3-unsigned.ipa SHA256SUMS.txt --verify-tag --prerelease --title "Rukn II: Salah v0.7.3 — iOS Developer Preview" --notes-file "$RUNNER_TEMP/release-notes.md" --repo "$GH_REPO"
+          fi
+          gh release view v0.7.3 --repo "$GH_REPO" --json url,isDraft,isPrerelease,assets
