@@ -26,7 +26,68 @@
 - [Release notes and assets](https://github.com/aaquibumar/RuknIISalah/releases/tag/v0.7.3)
 - [SHA-256 checksum](https://github.com/aaquibumar/RuknIISalah/releases/download/v0.7.3/SHA256SUMS.txt)
 
-**Installation:** This is an unsigned development build, not an App Store package. It requires a compatible signing/sideloading tool and your own Apple signing identity, including signing its Live Activity extension. Alternatively, build from the source in Xcode using the instructions below. Do not uninstall an existing app merely to install an update, as local tracker records may be lost.
+**Installation:** This is an unsigned development build, not an App Store package. It requires a compatible signing/sideloading tool and your own Apple signing identity, including signing its Live Activity extension. Follow the [installation guide](#install-on-iphone-or-ipad) below for step-by-step instructions, or build from source in Xcode. Do not uninstall an existing app merely to install an update, as local tracker records may be lost.
+
+## Install on iPhone or iPad
+
+Rukn II: Salah is available as an **unsigned IPA for iOS/iPadOS 17 or later**. Downloading the IPA in Safari or Files does not install it. You need to sign it for your own device first. The options below are for personal testing; they do not require a paid Apple Developer Program membership.
+
+### Option A — Sideloadly (Mac or Windows)
+
+**You need:** an iPhone or iPad, a Mac or Windows PC, a USB data cable, an Apple Account, and the [IPA from Releases](https://github.com/aaquibumar/RuknIISalah/releases/tag/v0.7.3).
+
+1. On the computer, download Sideloadly from its [official website](https://sideloadly.io/) and follow its setup instructions for your operating system. On Windows, install any Apple device software required by the official [FAQ](https://sideloadly.io/faq).
+2. Download `RuknIISalah-v0.7.3-unsigned.ipa` from the release's **Assets** section.
+3. Unlock the iPhone, connect it by USB, and approve the device's **Trust This Computer** prompt if shown.
+4. Open Sideloadly, select the connected device, and drag the downloaded IPA into the application.
+5. Enter your own Apple Account in Sideloadly, select **Start**, and complete any Apple authentication prompts. Never share your credentials or verification codes with the Rukn II project.
+6. Keep the embedded Live Activity extension when signing; removing it can disable the Dynamic Island and Lock Screen countdown. Wait until Sideloadly reports that installation has completed.
+7. Follow the first-launch steps below, then open Rukn II: Salah from your Home Screen.
+
+Sideloadly is a third-party utility. Use its official download, review its permissions and privacy information, and enter credentials only if you are comfortable with its authentication process. Compatibility with this particular IPA/extension has not been independently tested by the project.
+
+### Option B — AltStore Classic (Mac or Windows)
+
+1. Follow AltStore's official setup guide for [macOS](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) or [Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) to install AltServer on the computer and AltStore Classic on your device.
+2. Download the IPA to the iPhone's Files app.
+3. With AltServer running and your device connected as described in its guide, open AltStore Classic → **My Apps** → **+** and select the IPA.
+4. When asked, retain the embedded app extension if possible; removing it means losing Live Activity support. Complete signing and installation.
+5. Use AltStore's refresh feature before the signing profile expires. See the [AltStore Classic guide](https://faq.altstore.io/altstore-classic/your-altstore).
+
+### First launch: Developer Mode and developer trust
+
+- If iOS asks for Developer Mode, open **Settings → Privacy & Security → Developer Mode**, turn it on and follow the restart and on-device confirmation prompts. The option may only appear after attempting device pairing or developer installation. Developer Mode reduces device security; enable it only for trusted development apps. Consult [Apple's Developer Mode documentation](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device/).
+- If you see **Untrusted Developer**, open **Settings → General → VPN & Device Management**. Under the developer app/profile, select your own signing identity and follow the trust/verification prompts. Trust only the identity you used to sign the app.
+- Open Rukn II: Salah and enable location and notification permissions as desired. Check prayer times against your local mosque and test the reminders. Live Activities require a compatible device, retained extension and enabled settings.
+
+### Option C — Apple Xcode (Mac, recommended for developers)
+
+Rather than sign the downloaded IPA, build the tagged source yourself:
+
+```bash
+git clone --branch v0.7.3 https://github.com/aaquibumar/RuknIISalah.git
+cd RuknIISalah
+open RuknIISalah.xcodeproj
+```
+
+1. In Xcode, sign in to your Apple Account under **Settings → Accounts**.
+2. Select the project and configure **Signing & Capabilities → Automatically manage signing** for BOTH the `RuknIISalah` and `RuknLiveActivity` targets. Select your own development team.
+3. If the existing bundle identifiers are unavailable to your team, use unique identifiers. Keep the extension's identifier under the base app identifier (for example, `com.yourname.rukniisalah` and `com.yourname.rukniisalah.liveactivity`). Keep these identifiers unchanged on later updates.
+4. Connect and unlock the iPhone, select it as the run destination for the **RuknIISalah** scheme, and press **Command + R**. Follow any device trust and Developer Mode prompts.
+
+### Refresh, update and troubleshoot
+
+| Issue | What to do |
+| :--- | :--- |
+| App stops opening after approximately seven days | With a free Apple Account, development profiles expire after seven days. Refresh in AltStore, re-sign with Sideloadly (or its refresh feature), or rebuild with Xcode using the same signing identity. [Apple account limitations](https://developer.apple.com/help/account/basics/about-your-developer-account/) |
+| Device not detected | Unlock it, check the USB data cable and computer trust, and follow the tool's official device-connection guide. |
+| Signing or app limit error | Free accounts have limits on App IDs, devices and installed development apps. The Live Activity extension needs its own identifier/profile; retain it and use Xcode if the sideloading utility cannot sign it. |
+| Dynamic Island not appearing | Confirm the device supports Dynamic Island, the Live Activity extension was retained and signed, and Live Activities are allowed in iOS and the app. |
+| Updating an existing installation | Use the original signing team and bundle identifiers. Refresh or install in place rather than deleting the app. Switching identity or identifier may prevent an in-place update. |
+
+**Protect your data:** Salah and Qaza records are stored locally in the app. Back up your device and preserve the existing installation; the app does not currently provide cloud recovery or a guaranteed tracker restore. Do not uninstall it just to refresh its signing profile.
+
+**Optional integrity check:** On macOS, run `shasum -a 256 RuknIISalah-v0.7.3-unsigned.ipa` in the folder containing the download and compare the result with [SHA256SUMS.txt](https://github.com/aaquibumar/RuknIISalah/releases/download/v0.7.3/SHA256SUMS.txt). On Windows PowerShell, use `Get-FileHash .\RuknIISalah-v0.7.3-unsigned.ipa -Algorithm SHA256`.
 
 ## Features
 
