@@ -14,6 +14,20 @@
 > Developed by **Aaquib Umar** for the **Sadaqah-e-Jariyah of Walidain**.  
 > صدقة جارية للوالدين
 
+## Download
+
+> **Developer preview — v0.7.3** · iOS 17+ · iPhoneOS ARM64
+
+<p align="center">
+  <a href="https://github.com/aaquibumar/RuknIISalah/releases/download/v0.7.3/RuknIISalah-v0.7.3-unsigned.ipa"><img alt="Download unsigned IPA" src="https://img.shields.io/badge/Download-IPA%20v0.7.3-102849?style=for-the-badge&logo=apple&logoColor=white"></a>
+</p>
+
+- [**Download RuknIISalah-v0.7.3-unsigned.ipa**](https://github.com/aaquibumar/RuknIISalah/releases/download/v0.7.3/RuknIISalah-v0.7.3-unsigned.ipa) — approximately 1 MB.
+- [Release notes and assets](https://github.com/aaquibumar/RuknIISalah/releases/tag/v0.7.3)
+- [SHA-256 checksum](https://github.com/aaquibumar/RuknIISalah/releases/download/v0.7.3/SHA256SUMS.txt)
+
+**Installation:** This is an unsigned development build, not an App Store package. It requires a compatible signing/sideloading tool and your own Apple signing identity, including signing its Live Activity extension. Alternatively, build from the source in Xcode using the instructions below. Do not uninstall an existing app merely to install an update, as local tracker records may be lost.
+
 ## Features
 
 | Feature | What it does |
@@ -50,7 +64,7 @@ The icons above are the actual project assets. Device screenshots will be added 
 
 ## Getting started
 
-**Requirements:** A Mac with Xcode that supports the installed iOS SDK, an iPhone or iPad running iOS 17 or later (or an iOS simulator), and access to this private repository.
+**Requirements:** A Mac with Xcode that supports the installed iOS SDK, an iPhone or iPad running iOS 17 or later (or an iOS simulator), and this public repository.
 
 ```bash
 git clone https://github.com/aaquibumar/RuknIISalah.git
@@ -116,6 +130,6 @@ The `v0.7.3` Git tag represents the current development checkpoint; Xcode's inte
 
 ## Credits and distribution
 
-The original project and design are maintained by Aaquib Umar. Third-party audio rights remain with the respective rights holders. This private repository does not grant an open-source licence; public distribution and recording permissions will be reviewed before release.
+The original project and design are maintained by Aaquib Umar. Third-party audio rights remain with the respective rights holders. This public repository does not grant an open-source licence. The unsigned developer preview contains no bundled Adhan recordings; online recording rights and permissions must still be verified before an App Store release.
 
 <p align="center"><strong>May Allah accept this effort and make it a source of lasting benefit. Ameen.</strong></p>
