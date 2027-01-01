@@ -1,0 +1,1 @@
+Initial Android preview: offline prayer calculations, local city selection, Qibla compass, Salah and Qaza tracker, prayer and congregation reminders, separate Adhan imports, home screen widget, themes and optional ongoing countdown.

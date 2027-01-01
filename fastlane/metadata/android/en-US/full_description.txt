@@ -1,0 +1,17 @@
+Rukn II: Salah is an Android prayer companion dedicated to Salah, the second pillar of Islam. Developed by Aaquib Umar for the Sadaqah-e-Jariyah of Walidaen.
+
+Features:
+• Offline calculated prayer times and a live countdown to the next Farz prayer.
+• Gregorian and calculated Hijri timetables, with optional seasonal Ishraq and Chasht windows and voluntary prayer guidance.
+• Choose a saved city, search for a location or use your phone's location.
+• Karachi, Muslim World League, ISNA and Umm al-Qura calculation methods, Hanafi and standard Asr, and minute adjustments.
+• Qibla bearing and a compass on supported devices.
+• Local Salah and Qaza tracking, including a historical balance.
+• Optional prayer, Jamaat and Iqamah reminders.
+• Import your own Fajr and standard Adhan recordings, preview them and configure notification sounds.
+• A home screen widget and optional ongoing next-prayer countdown notification.
+• Beige and white light theme and navy and beige dark theme.
+
+No account, ads or analytics SDKs. Prayer calculations, saved cities and the tracker work offline. Optional location search and reverse geocoding use Android's system geocoding provider and may require an internet connection. No Adhan recordings are bundled.
+
+Prayer times are estimates; check your local mosque's timetable and local moon sighting. The timing of reminders and notification sounds depends on device settings and Android restrictions. Use a compass-capable device for live heading.
