@@ -28,8 +28,12 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
-      - name: Assemble debug-signed APK
-        run: gradle --no-daemon :app:assembleDebug
+      - name: Assemble debug and unsigned release APKs
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
+      - name: Verify unsigned release package
+        run: |
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/release/app-release-unsigned.apk | sed -n '1,15p'
       - name: Verify and package
         run: |
           mkdir -p artifacts

@@ -4,6 +4,12 @@ A native Android companion to the original Rukn II: Salah iOS app. Built with Ja
 
 Developed by Aaquib Umar for Sadaqah-e-Jariyah of Walidaen.
 
+## License and privacy
+
+The Android project on this branch, including its original assets, is licensed under **GPL-3.0-or-later**. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT). This license does not change the iOS branch.
+
+[Android privacy information](PRIVACY.md). No ads or analytics SDKs are included; optional city search uses Android's geocoding provider.
+
 ## Android preview (0.1.0)
 
 - Prayer dashboard, live countdown, Gregorian and Hijri timetable.
@@ -42,3 +48,13 @@ gradle :app:assembleDebug
 ```
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`. The GitHub Actions workflow tests the pure Java prayer engine before assembling the APK. The iOS main branch is unchanged.
+
+### F-Droid build preparation
+
+Use the command-line Android SDK, a free OpenJDK 17 distribution and Gradle 8.9:
+
+```sh
+gradle --no-daemon :app:assembleRelease
+```
+
+This produces an unsigned release APK at `app/build/outputs/apk/release/app-release-unsigned.apk`. F-Droid builds and signs its own APK from source. A debug-signed preview is not suitable for direct release signing or signature-compatible updates. Inclusion is subject to F-Droid review; the app is not currently listed there.
