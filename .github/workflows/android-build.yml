@@ -1,0 +1,43 @@
+name: Android preview APK
+on:
+  push:
+    branches: [android-preview]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Test prayer engine
+        run: |
+          mkdir -p /tmp/rukn-tests
+          javac -encoding UTF-8 -d /tmp/rukn-tests app/src/main/java/com/aaquibumar/rukniisalah/android/PrayerEngine.java tests/PrayerEngineTest.java
+          java -cp /tmp/rukn-tests PrayerEngineTest
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Assemble debug-signed APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verify and package
+        run: |
+          mkdir -p artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk artifacts/RuknII-Salah-Android-v0.1.0-preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose artifacts/*.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging artifacts/*.apk | sed -n '1,15p'
+          cd artifacts
+          sha256sum *.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RuknII-Salah-Android-v0.1.0-APK
+          path: artifacts/
+          retention-days: 30
