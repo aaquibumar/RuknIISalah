@@ -24,10 +24,10 @@ jobs:
           mkdir -p /tmp/rukn-tests
           javac -encoding UTF-8 -d /tmp/rukn-tests app/src/main/java/com/aaquibumar/rukniisalah/android/PrayerEngine.java tests/PrayerEngineTest.java
           java -cp /tmp/rukn-tests PrayerEngineTest
-      - name: Set up Android SDK tools
+      - name: Install Android SDK tools and platform
         uses: android-actions/setup-android@v3
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - name: Assemble debug-signed APK
         run: gradle --no-daemon :app:assembleDebug
       - name: Verify and package
